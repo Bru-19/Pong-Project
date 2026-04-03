@@ -1,0 +1,97 @@
+[gd_scene format=3 uid="uid://d0jwv25j64bfr"]
+
+[ext_resource type="Script" uid="uid://inwepluigep6" path="res://scripts/player.gd" id="1_0wfyh"]
+[ext_resource type="Texture2D" uid="uid://bbmq31q4yeiy2" path="res://Sprites/BackGround.png" id="1_tefeu"]
+[ext_resource type="Texture2D" uid="uid://crilm05mdxyks" path="res://Sprites/Players/Player-Pink.png" id="2_0wfyh"]
+[ext_resource type="Texture2D" uid="uid://vyc36hfjgv3d" path="res://sounds/Sprites/Players/Player-Green.png" id="3_jyhfs"]
+[ext_resource type="Texture2D" uid="uid://b6djh2aix111i" path="res://Sprites/Balls/Ball-1.png" id="3_sugp2"]
+[ext_resource type="Script" uid="uid://c3an4sp17f62b" path="res://scripts/ball.gd" id="4_tbgi4"]
+[ext_resource type="FontFile" uid="uid://dewmf56ubcu3n" path="res://Fonts/Pixeled.ttf" id="7_o6xl0"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_jyhfs"]
+radius = 36.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_tbgi4"]
+radius = 35.014282
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_tbgi4"]
+friction = 0.0
+bounce = 1.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_tefeu"]
+radius = 36.496574
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_o6xl0"]
+size = Vector2(975, 47)
+
+[node name="Main" type="Node2D" unique_id=1963405450]
+
+[node name="BackGround" type="Sprite2D" parent="." unique_id=1698282821]
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("1_tefeu")
+centered = false
+
+[node name="Player" type="StaticBody2D" parent="." unique_id=1902763667]
+position = Vector2(51, 265)
+script = ExtResource("1_0wfyh")
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Player" unique_id=1717597933]
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("2_0wfyh")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=1933765030]
+shape = SubResource("CircleShape2D_jyhfs")
+
+[node name="Player2" type="StaticBody2D" parent="." unique_id=386167918]
+position = Vector2(920, 257)
+script = ExtResource("1_0wfyh")
+up = 4194320
+down = 4194322
+right = 4194321
+left = 4194319
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Player2" unique_id=29572992]
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("3_jyhfs")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player2" unique_id=1655582885]
+shape = SubResource("CircleShape2D_tbgi4")
+
+[node name="Ball" type="RigidBody2D" parent="." unique_id=1912448746]
+position = Vector2(476, 266)
+physics_material_override = SubResource("PhysicsMaterial_tbgi4")
+gravity_scale = 0.0
+linear_damp_mode = 1
+script = ExtResource("4_tbgi4")
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Ball" unique_id=922428970]
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("3_sugp2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ball" unique_id=232680053]
+shape = SubResource("CircleShape2D_tefeu")
+
+[node name="Wall" type="StaticBody2D" parent="." unique_id=1256247634]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Wall" unique_id=1871904200]
+position = Vector2(477.5, 13.5)
+shape = SubResource("RectangleShape2D_o6xl0")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Wall" unique_id=363875283]
+position = Vector2(476, 541)
+shape = SubResource("RectangleShape2D_o6xl0")
+
+[node name="Score" type="Label" parent="." unique_id=494868274]
+offset_left = 376.0
+offset_top = 48.0
+offset_right = 591.0
+offset_bottom = 132.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 10
+theme_override_fonts/font = ExtResource("7_o6xl0")
+theme_override_font_sizes/font_size = 30
+text = "0 : 0"
+horizontal_alignment = 1
